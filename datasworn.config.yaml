@@ -9,7 +9,7 @@ packages:
     type: ruleset
     source: source_data/elegy
     packageName: "@datasworn-community/elegy"
-    schemaLine: "0.3"
-    version: "0.3.1"
+    schemaLine: "0.4"
+    version: "0.4.0"
     description: "Datasworn JSON data for Elegy 3.5, a solo roleplaying game of vampires."
     license: "CC-BY-NC-SA-4.0"

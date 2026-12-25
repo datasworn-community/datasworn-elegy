@@ -1,10 +1,10 @@
 {
-  "datasworn_version": "0.3.0",
+  "datasworn_version": "0.4.0",
   "packages": {
     "elegy": {
       "id": "elegy",
       "type": "ruleset",
-      "schemaLine": "0.3",
+      "schemaLine": "0.4",
       "packageName": "@datasworn-community/elegy",
       "path": "elegy.json",
       "description": "Datasworn JSON data for Elegy 3.5, a solo roleplaying game of vampires.",

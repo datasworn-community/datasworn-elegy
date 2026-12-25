@@ -15,7 +15,7 @@ type: expansion
 ruleset: starforged
 ```
 
-For schema generation `0.3`, build-tools accepts compatible `0.1.0` source YAML
+For schema generation `0.4`, build-tools accepts compatible `0.1.0` source YAML
 and normalizes generated output to the installed schema version.
 
 Use a shared source block for attribution:
@@ -75,13 +75,13 @@ Use one of these package IDs in `dependencies` and `publishDependencies`:
 ```yaml
 - id: starforged
   packageName: "@datasworn-community/starforged"
-  schemaLine: "0.3"
+  schemaLine: "0.4"
 ```
 
 ```yaml
 - id: classic
   packageName: "@datasworn-community/ironsworn-classic"
-  schemaLine: "0.3"
+  schemaLine: "0.4"
 ```
 
 Add the same npm package to `devDependencies` so local builds can validate
