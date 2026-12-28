@@ -22,10 +22,10 @@ packages.
 Package versions use the Datasworn schema line:
 
 ```text
-0.4.0
+0.5.0
 ```
 
-For schema line `0.4`, content packages publish as `0.4.x`.
+For schema line `0.5`, content packages publish as `0.5.x`.
 
 ## Experimental Releases
 

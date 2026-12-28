@@ -2681,7 +2681,7 @@
       "name": "moro de oliveira"
     }
   ],
-  "datasworn_version": "0.4.0",
+  "datasworn_version": "0.5.0",
   "date": "2024-07-31",
   "delve_sites": {},
   "license": "https://creativecommons.org/licenses/by-nc-sa/4.0",
@@ -3876,6 +3876,7 @@
           },
           "roll_type": "progress_roll",
           "text": "__Conclusion move.__ When you take decisive action, roll the challenge dice and compare to your progress. Focus is ignored on this roll.\n\nOn a __strong hit__, this foe is no longer in the fight. They are killed, out of action, flee, or surrender as appropriate to the situation and your intent ([Ask the Oracle](datasworn:move:elegy/adventure/ask_the_oracle) if unsure).\n\nOn a __weak hit__, as above, but you must also choose one:\n  * It’s worse than you thought: [Endure Harm](datasworn:move:elegy/suffer/endure_harm).\n  * You are overcome: [Endure Stress](datasworn:move:elegy/suffer/endure_stress).\n  * Your victory is short-lived: A new danger or foe appears, or an existing danger worsens.\n  * You suffer collateral damage: Something of value is lost or broken, or someone important must pay the cost.\n  * You’ll pay for it: An objective falls out of reach.\n  * Others won’t forget: You are marked for vengeance.\n\nOn a __miss__, you have lost this fight. [Pay the Price](datasworn:move:elegy/suffer/pay_the_price).",
+          "track_type": "combat",
           "tracks": {
             "category": "Combat",
             "controls": {}
@@ -4038,6 +4039,7 @@
           },
           "roll_type": "progress_roll",
           "text": "Conclusion move. When your connection with someone is ready to evolve, roll the challenge dice and compare the result with your progress.\n\n- On a __strong hit__, a bond is established. Earn XP based on the connection’s rank:\n  - Troublesome = 1 tick\n  - Dangerous = 2 ticks\n  - Formidable = 1 box\n  - Extreme = 2 boxes\n  - Epic = 3 boxes\n\n  This reward extends to all allies tied to this connection. When a character you’re bonded to supports you in a move closely related to their role, add +2 instead of +1, and take +1 focus.\n\n- On a __weak hit__, follow the same steps as above, but your connection seeks something more first. To form the bond and earn the XP reward, envision the request and fulfill it (or [Sing an Elegy](datasworn:move:elegy/quest/sing_an_elegy) to guarantee its completion).\n\n- On a __miss__, they reveal a motivation or background that introduces tension. If you decide to maintain this relationship, roll both challenge dice, take the lower value, and clear that number of progress boxes. Then, increase the connection’s rank by one (if not already epic).",
+          "track_type": "connection",
           "tracks": {
             "category": "Connection",
             "controls": {}
@@ -4238,6 +4240,7 @@
           },
           "roll_type": "progress_roll",
           "text": "__Conclusion move.__ When you achieve what you believe to be the fulfillment of your promise, roll the challenge dice and compare to your progress. Focus is ignored on this roll.\n\nOn a __strong hit__, your quest is complete. Mark experience (troublesome=1; dangerous=2; formidable=3; extreme=4; epic=5).\n\nOn a __weak hit__, there is more to be done, or you realize the truth of your quest. Envision what you discover ([Ask the Oracle](datasworn:move:elegy/adventure/ask_the_oracle) if unsure). Then, mark experience (troublesome=0; dangerous=1; formidable=2; extreme=3; epic=4). You may [Sing an Elegy](datasworn:move:elegy/quest/sing_an_elegy) to set things right. If you do, add +1.\n\nOn a __miss__, your quest is undone. Envision what happens ([Ask the Oracle](datasworn:move:elegy/adventure/ask_the_oracle) if unsure), and choose one:\n  * You recommit: Clear all but one filled progress, and raise the quest’s rank by one (if not already epic).\n  * You give up: [Forsake Your Elegy](datasworn:move:elegy/quest/forsake_your_elegy).",
+          "track_type": "elegy",
           "tracks": {
             "category": "Quest",
             "controls": {}
@@ -12861,6 +12864,28 @@
   },
   "rarities": {},
   "rules": {
+    "challenge_ranks": {
+      "dangerous": {
+        "label": "dangerous",
+        "progress_ticks": 8
+      },
+      "epic": {
+        "label": "epic",
+        "progress_ticks": 1
+      },
+      "extreme": {
+        "label": "extreme",
+        "progress_ticks": 2
+      },
+      "formidable": {
+        "label": "formidable",
+        "progress_ticks": 4
+      },
+      "troublesome": {
+        "label": "troublesome",
+        "progress_ticks": 12
+      }
+    },
     "condition_meters": {
       "blood": {
         "description": "Blood represents how much your hunger for blood is sated.",
@@ -12973,14 +12998,16 @@
         "label": "misfortunes"
       }
     },
-    "special_tracks": {
-      "elegies": {
-        "description": "Sing elegies and do what you must to see them fulfilled.",
-        "label": "elegies",
-        "optional": false,
-        "shared": false
-      }
+    "momentum": {
+      "default_reset": 2,
+      "impact_max_penalty": 1,
+      "impact_reset_penalty": 1,
+      "label": "focus",
+      "max": 10,
+      "min": -6,
+      "starting_value": 2
     },
+    "special_tracks": {},
     "stats": {
       "dexterity": {
         "description": "Quickness, agility and coordination.",
@@ -13003,7 +13030,21 @@
         "label": "intellect"
       }
     },
-    "tags": {}
+    "tags": {},
+    "tracks": {
+      "combat": {
+        "label": "combat",
+        "track_kind": "progress"
+      },
+      "connection": {
+        "label": "connection",
+        "track_kind": "progress"
+      },
+      "elegy": {
+        "label": "elegy",
+        "track_kind": "progress"
+      }
+    }
   },
   "site_domains": {},
   "site_themes": {},
