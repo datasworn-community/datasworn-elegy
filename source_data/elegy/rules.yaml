@@ -72,10 +72,34 @@ rules:
         tormented:
           label: tormented
           description: Tormented is marked when you [Face Desolation](datasworn:move:elegy/suffer/face_desolation), gain visions of a dreaded event coming to pass, and undertake a quest to prevent it. This burden can only be cleared by completing the quest.
-  special_tracks:
-    elegies:
-      label: elegies
-      description: Sing elegies and do what you must to see them fulfilled.
+  tracks:
+    elegy:
+      label: elegy
+      track_kind: progress
+    connection:
+      label: connection
+      track_kind: progress
+    combat:
+      label: combat
+      track_kind: progress
+  momentum:
+    label: focus
+  challenge_ranks:
+    troublesome:
+      label: troublesome
+      progress_ticks: 12
+    dangerous:
+      label: dangerous
+      progress_ticks: 8
+    formidable:
+      label: formidable
+      progress_ticks: 4
+    extreme:
+      label: extreme
+      progress_ticks: 2
+    epic:
+      label: epic
+      progress_ticks: 1
   stats:
     force:
       label: force

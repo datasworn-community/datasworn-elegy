@@ -1006,6 +1006,7 @@ moves:
         name: Form a Bond
         type: move
         roll_type: progress_roll
+        track_type: connection
         tracks:
           category: Connection
         trigger:
@@ -1109,6 +1110,7 @@ moves:
           name: Fulfill Your Elegy
           roll_type: progress_roll
           type: move
+          track_type: elegy
           tracks:
             category: Quest
           trigger:
@@ -1247,6 +1249,7 @@ moves:
           name: End the Fight
           roll_type: progress_roll
           type: move
+          track_type: combat
           tracks:
             category: Combat
           trigger:
